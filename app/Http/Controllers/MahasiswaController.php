@@ -21,7 +21,7 @@ class MahasiswaController extends Controller
      */
     public function create()
     {
-        //
+        return view('mahasiswa.create');
     }
 
     /**
@@ -29,7 +29,28 @@ class MahasiswaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       $validate = $request->validate([
+            'nim' => 'required',
+            'nama' => 'required',
+            'prodi' => 'required',
+            'umur' => 'required',
+            'alamat' => 'required'
+            
+       ]);
+
+
+    Mahasiswa::create([
+        'nim' => $request->nim,
+        'nama' => $request->nama,
+        'prodi' => $request->prodi,
+        'umur' => $request->umur,
+        'alamat' => $request->alamat,
+
+    ]);
+
+   return redirect()->route('mahasiswa.index')->with('success','Data Berhasil Disimpan');
+
+
     }
 
     /**
